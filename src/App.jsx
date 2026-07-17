@@ -1,8 +1,23 @@
+import { Routes, Route } from 'react-router-dom'
+import { AppProvider } from './context/AppContext'
+import { RootLayout } from './layout/RootLayout'
+import { Overview } from './pages/Overview'
+import { TwitterPage } from './pages/TwitterPage'
+import { InstagramPage } from './pages/InstagramPage'
+import { LinkedInPage } from './pages/LinkedInPage'
+
 function App() {
   return (
-    <div className="flex items-center justify-center min-h-screen bg-dark-bg text-dark-textPrimary">
-      <h1 className="text-3xl font-bold font-sans">Social Pulse Dashboard</h1>
-    </div>
+    <AppProvider>
+      <Routes>
+        <Route path="/" element={<RootLayout />}>
+          <Route index element={<Overview />} />
+          <Route path="twitter" element={<TwitterPage />} />
+          <Route path="instagram" element={<InstagramPage />} />
+          <Route path="linkedin" element={<LinkedInPage />} />
+        </Route>
+      </Routes>
+    </AppProvider>
   )
 }
 
