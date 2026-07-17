@@ -1,130 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 280" width="840" height="280" fill="none">
   <defs>
-    <!-- Gradients -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0D1117" />
-      <stop offset="100%" stop-color="#161B22" />
+    <linearGradient id="bg" x1="0" y1="0" x2="840" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D1117"/>
+      <stop offset="1" stop-color="#161B22"/>
     </linearGradient>
-    <linearGradient id="twGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1DA1F2" />
-      <stop offset="100%" stop-color="#005B94" />
+    <linearGradient id="tw" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1DA1F2"/><stop offset="1" stop-color="#0A7BC4"/>
     </linearGradient>
-    <linearGradient id="igGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E1306C" />
-      <stop offset="100%" stop-color="#833AB4" />
+    <linearGradient id="ig" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F58529"/><stop offset=".5" stop-color="#DD2A7B"/><stop offset="1" stop-color="#833AB4"/>
     </linearGradient>
-    <linearGradient id="liGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0077B5" />
-      <stop offset="100%" stop-color="#004B75" />
+    <linearGradient id="li" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0077B5"/><stop offset="1" stop-color="#004E78"/>
     </linearGradient>
-    
-    <!-- Animation Styles -->
-    <style>
-      @keyframes pulse {
-        0% { opacity: 0.3; transform: scale(0.98); }
-        50% { opacity: 0.8; transform: scale(1.02); }
-        100% { opacity: 0.3; transform: scale(0.98); }
-      }
-      @keyframes float {
-        0% { transform: translateY(0px); }
-        50% { transform: translateY(-5px); }
-        100% { transform: translateY(0px); }
-      }
-      @keyframes drawPath {
-        from { stroke-dashoffset: 600; }
-        to { stroke-dashoffset: 0; }
-      }
-      .card-tw { animation: float 4s ease-in-out infinite; }
-      .card-ig { animation: float 4s ease-in-out infinite 1.3s; }
-      .card-li { animation: float 4s ease-in-out infinite 2.6s; }
-      .sparkline {
-        stroke-dasharray: 600;
-        stroke-dashoffset: 600;
-        animation: drawPath 3s ease-out forwards infinite alternate;
-      }
-      .pulse-dot {
-        animation: pulse 2s infinite ease-in-out;
-        transform-origin: center;
-      }
-      text { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-      .mono { font-family: 'JetBrains Mono', monospace; }
-    </style>
+    <linearGradient id="glow" x1="0" y1="0" x2="840" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#6366F1" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#6366F1" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  
-  <!-- Main Canvas Background -->
-  <rect width="800" height="300" rx="16" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1.5" />
-  
-  <!-- Outer Glow border effect -->
-  <rect width="796" height="296" x="2" y="2" rx="14" fill="none" stroke="#6366F1" stroke-width="1" opacity="0.15" />
 
-  <!-- Platform Cards Grid -->
-  
-  <!-- Twitter / X Card -->
-  <g class="card-tw" transform="translate(40, 40)">
-    <rect width="220" height="180" rx="12" fill="#1C2128" stroke="#30363D" stroke-width="1" />
-    <rect width="220" height="4" rx="2" fill="url(#twGrad)" />
-    <!-- Header -->
-    <text x="20" y="40" fill="#8B949E" font-size="12" font-weight="600" letter-spacing="1">TWITTER / X</text>
-    <!-- Brand Icon (X logo from BrandIcons.jsx, scaled to 16x16) -->
-    <g transform="translate(175, 28) scale(0.66)">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#1DA1F2" />
+  <!-- Background -->
+  <rect width="840" height="280" rx="12" fill="url(#bg)"/>
+  <rect x="1" y="1" width="838" height="278" rx="11" fill="none" stroke="#30363D" stroke-width="1"/>
+
+  <!-- Top glow line -->
+  <rect x="0" y="0" width="840" height="2" rx="1" fill="url(#glow)">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Title area -->
+  <text x="420" y="38" fill="#E6EDF3" font-family="system-ui,sans-serif" font-size="20" font-weight="700" text-anchor="middle">
+    📊 Social Pulse — Analytics Dashboard
+  </text>
+  <text x="420" y="56" fill="#8B949E" font-family="system-ui,sans-serif" font-size="11" text-anchor="middle" letter-spacing="2">
+    TWITTER / X · INSTAGRAM · LINKEDIN
+  </text>
+
+  <!-- Divider -->
+  <line x1="60" y1="68" x2="780" y2="68" stroke="#30363D" stroke-width="1" stroke-opacity="0.6"/>
+
+  <!-- ═══════════ Twitter Card ═══════════ -->
+  <g transform="translate(40, 82)">
+    <!-- Card bg -->
+    <rect width="240" height="150" rx="10" fill="#1C2128" stroke="#30363D" stroke-width="1"/>
+    <!-- Top accent bar -->
+    <rect width="240" height="3" rx="1.5" fill="url(#tw)"/>
+    <!-- Icon: X logo -->
+    <g transform="translate(190, 20) scale(0.6)">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#1DA1F2"/>
     </g>
-    <!-- Metric value -->
-    <text x="20" y="95" fill="#E6EDF3" font-size="28" font-weight="700" class="mono">12,540</text>
-    <!-- Subtitle delta -->
-    <text x="20" y="130" fill="#3FB950" font-size="12" font-weight="600" class="mono">▲ +4.2%</text>
-    <text x="75" y="130" fill="#8B949E" font-size="12">vs last period</text>
-    <!-- Animating sparkline preview -->
-    <path d="M20 160 Q 75 145, 110 155 T 200 142" fill="none" stroke="#1DA1F2" stroke-width="2" class="sparkline" />
-    <circle cx="200" cy="142" r="3" fill="#1DA1F2" class="pulse-dot" />
+    <!-- Label -->
+    <text x="18" y="32" fill="#8B949E" font-family="system-ui,sans-serif" font-size="11" font-weight="600" letter-spacing="1.5">TWITTER / X</text>
+    <!-- Big number -->
+    <text x="18" y="72" fill="#E6EDF3" font-family="monospace" font-size="30" font-weight="700">12,540</text>
+    <!-- Delta -->
+    <text x="18" y="95" fill="#3FB950" font-family="monospace" font-size="12" font-weight="600">▲ +4.2%</text>
+    <text x="80" y="95" fill="#8B949E" font-family="system-ui,sans-serif" font-size="11">followers</text>
+    <!-- Sparkline -->
+    <polyline points="18,130 50,125 80,128 110,118 140,122 170,112 200,115 222,108" fill="none" stroke="#1DA1F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+    <!-- Animated dot on sparkline end -->
+    <circle cx="222" cy="108" r="4" fill="#1DA1F2">
+      <animate attributeName="r" values="3;5;3" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+    </circle>
   </g>
 
-  <!-- Instagram Card -->
-  <g class="card-ig" transform="translate(290, 40)">
-    <rect width="220" height="180" rx="12" fill="#1C2128" stroke="#30363D" stroke-width="1" />
-    <rect width="220" height="4" rx="2" fill="url(#igGrad)" />
-    <!-- Header -->
-    <text x="20" y="40" fill="#8B949E" font-size="12" font-weight="600" letter-spacing="1">INSTAGRAM</text>
-    <!-- Brand Icon (Camera shape from BrandIcons.jsx, scaled to 16x16) -->
-    <g transform="translate(175, 28) scale(0.66)">
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" fill="none" stroke="#E1306C" stroke-width="2" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="#E1306C" stroke-width="2" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" fill="none" stroke="#E1306C" stroke-width="2" />
+  <!-- ═══════════ Instagram Card ═══════════ -->
+  <g transform="translate(300, 82)">
+    <rect width="240" height="150" rx="10" fill="#1C2128" stroke="#30363D" stroke-width="1"/>
+    <rect width="240" height="3" rx="1.5" fill="url(#ig)"/>
+    <!-- Icon: Camera -->
+    <g transform="translate(190, 18) scale(0.65)">
+      <rect width="20" height="20" x="2" y="2" rx="5" fill="none" stroke="#E1306C" stroke-width="2"/>
+      <circle cx="12" cy="12" r="4" fill="none" stroke="#E1306C" stroke-width="2"/>
+      <circle cx="17.5" cy="6.5" r="1.2" fill="#E1306C"/>
     </g>
-    <!-- Metric value -->
-    <text x="20" y="95" fill="#E6EDF3" font-size="28" font-weight="700" class="mono">45,210</text>
-    <!-- Subtitle delta -->
-    <text x="20" y="130" fill="#3FB950" font-size="12" font-weight="600" class="mono">▲ +8.5%</text>
-    <text x="75" y="130" fill="#8B949E" font-size="12">vs last period</text>
-    <!-- Animating sparkline preview -->
-    <path d="M20 160 Q 75 135, 110 150 T 200 135" fill="none" stroke="#E1306C" stroke-width="2" class="sparkline" />
-    <circle cx="200" cy="135" r="3" fill="#E1306C" class="pulse-dot" />
+    <text x="18" y="32" fill="#8B949E" font-family="system-ui,sans-serif" font-size="11" font-weight="600" letter-spacing="1.5">INSTAGRAM</text>
+    <text x="18" y="72" fill="#E6EDF3" font-family="monospace" font-size="30" font-weight="700">45,210</text>
+    <text x="18" y="95" fill="#3FB950" font-family="monospace" font-size="12" font-weight="600">▲ +8.5%</text>
+    <text x="80" y="95" fill="#8B949E" font-family="system-ui,sans-serif" font-size="11">followers</text>
+    <polyline points="18,132 50,128 80,130 110,120 140,116 170,118 200,108 222,104" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+    <circle cx="222" cy="104" r="4" fill="#E1306C">
+      <animate attributeName="r" values="3;5;3" dur="2s" begin="0.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" begin="0.6s" repeatCount="indefinite"/>
+    </circle>
   </g>
 
-  <!-- LinkedIn Card -->
-  <g class="card-li" transform="translate(540, 40)">
-    <rect width="220" height="180" rx="12" fill="#1C2128" stroke="#30363D" stroke-width="1" />
-    <rect width="220" height="4" rx="2" fill="url(#liGrad)" />
-    <!-- Header -->
-    <text x="20" y="40" fill="#8B949E" font-size="12" font-weight="600" letter-spacing="1">LINKEDIN</text>
-    <!-- Brand Icon (Linkedin logo from BrandIcons.jsx, scaled to 16x16) -->
-    <g transform="translate(175, 28) scale(0.66)">
-      <rect width="24" height="24" rx="4" fill="#0077B5" />
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" fill="#FFFFFF" />
-      <rect width="4" height="12" x="2" y="9" fill="#FFFFFF" />
-      <circle cx="4" cy="4" r="2" fill="#FFFFFF" />
+  <!-- ═══════════ LinkedIn Card ═══════════ -->
+  <g transform="translate(560, 82)">
+    <rect width="240" height="150" rx="10" fill="#1C2128" stroke="#30363D" stroke-width="1"/>
+    <rect width="240" height="3" rx="1.5" fill="url(#li)"/>
+    <!-- Icon: LinkedIn -->
+    <g transform="translate(192, 18) scale(0.65)">
+      <rect width="20" height="20" x="2" y="2" rx="3" fill="#0077B5"/>
+      <path d="M14.5 9a5 5 0 0 1 5 5v5.5h-3.3v-5.5a1.7 1.7 0 0 0-3.4 0v5.5h-3.3V9z" fill="#fff"/>
+      <rect x="4.5" y="9" width="3" height="10.5" rx="0.5" fill="#fff"/>
+      <circle cx="6" cy="6" r="1.8" fill="#fff"/>
     </g>
-    <!-- Metric value -->
-    <text x="20" y="95" fill="#E6EDF3" font-size="28" font-weight="700" class="mono">8,430</text>
-    <!-- Subtitle delta -->
-    <text x="20" y="130" fill="#3FB950" font-size="12" font-weight="600" class="mono">▲ +12.1%</text>
-    <text x="82" y="130" fill="#8B949E" font-size="12">vs last period</text>
-    <!-- Animating sparkline preview -->
-    <path d="M20 160 Q 75 150, 110 158 T 200 148" fill="none" stroke="#0077B5" stroke-width="2" class="sparkline" />
-    <circle cx="200" cy="148" r="3" fill="#0077B5" class="pulse-dot" />
+    <text x="18" y="32" fill="#8B949E" font-family="system-ui,sans-serif" font-size="11" font-weight="600" letter-spacing="1.5">LINKEDIN</text>
+    <text x="18" y="72" fill="#E6EDF3" font-family="monospace" font-size="30" font-weight="700">8,430</text>
+    <text x="18" y="95" fill="#3FB950" font-family="monospace" font-size="12" font-weight="600">▲ +12.1%</text>
+    <text x="80" y="95" fill="#8B949E" font-family="system-ui,sans-serif" font-size="11">connections</text>
+    <polyline points="18,134 50,130 80,126 110,128 140,118 170,120 200,112 222,106" fill="none" stroke="#0077B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+    <circle cx="222" cy="106" r="4" fill="#0077B5">
+      <animate attributeName="r" values="3;5;3" dur="2s" begin="1.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
   </g>
 
-  <!-- Title/Status Bar -->
-  <text x="40" y="265" fill="#8B949E" font-size="11" font-weight="500">🟢 LIVE DEMO METRICS · AUTO FILTER SYNCED</text>
-  <text x="760" y="265" fill="#8B949E" font-size="11" font-weight="600" text-anchor="end" letter-spacing="0.5">SOCIALPULSE v1.0</text>
+  <!-- Bottom status bar -->
+  <line x1="60" y1="250" x2="780" y2="250" stroke="#30363D" stroke-width="1" stroke-opacity="0.4"/>
+  <!-- Pulsing live dot -->
+  <circle cx="60" cy="264" r="4" fill="#3FB950">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="72" y="268" fill="#8B949E" font-family="system-ui,sans-serif" font-size="10" letter-spacing="1">LIVE DEMO DATA</text>
+  <text x="780" y="268" fill="#484F58" font-family="monospace" font-size="10" text-anchor="end">socialpulse v1.0</text>
 </svg>
