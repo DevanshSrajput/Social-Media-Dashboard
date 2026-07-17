@@ -40,7 +40,7 @@ export function DoughnutChart({ data, labels }) {
       tooltip: { mode: 'index', intersect: true }
     },
     cutout: '65%',
-    animation: { duration: 400 }
+    animation: { duration: 800, easing: 'easeOutQuart' }
   }
 
   return (

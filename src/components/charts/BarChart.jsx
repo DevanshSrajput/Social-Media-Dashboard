@@ -58,7 +58,7 @@ export function BarChart({ labels, datasets, data, color, label }) {
         ticks: { maxTicksLimit: 5, color: textColor }
       }
     },
-    animation: { duration: 400 }
+    animation: { duration: 800, easing: 'easeOutQuart' }
   }
 
   return (

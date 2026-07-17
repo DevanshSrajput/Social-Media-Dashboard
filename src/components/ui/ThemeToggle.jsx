@@ -8,16 +8,18 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="relative flex items-center justify-between w-14 h-8 p-1 rounded-full bg-light-border dark:bg-dark-border cursor-pointer transition-colors duration-200"
+      className="relative flex items-center w-14 h-7 rounded-full cursor-pointer transition-colors duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-overview/50 bg-light-border dark:bg-dark-border"
       aria-label="Toggle Theme"
     >
       <div
-        className={`absolute w-6 h-6 rounded-full bg-light-surface dark:bg-dark-card shadow-md transform transition-transform duration-200 ease-in-out ${
-          isDark ? 'translate-x-6' : 'translate-x-0'
+        className={`absolute w-5 h-5 rounded-full shadow-lg transform transition-all duration-500 ease-[cubic-bezier(0.68,-0.6,0.32,1.6)] ${
+          isDark
+            ? 'translate-x-[30px] bg-slate-700 shadow-blue-500/20'
+            : 'translate-x-[4px] bg-white shadow-amber-400/30'
         }`}
       />
-      <Sun className="w-4 h-4 text-brand-overview z-10 ml-1" />
-      <Moon className="w-4 h-4 text-brand-twitter z-10 mr-1" />
+      <Sun className={`w-3.5 h-3.5 ml-1.5 z-10 transition-all duration-500 ${isDark ? 'text-dark-textSecondary opacity-50 rotate-0' : 'text-amber-500 opacity-100 rotate-90'}`} />
+      <Moon className={`w-3.5 h-3.5 ml-auto mr-1.5 z-10 transition-all duration-500 ${isDark ? 'text-blue-400 opacity-100 -rotate-12' : 'text-light-textSecondary opacity-50 rotate-0'}`} />
     </button>
   )
 }

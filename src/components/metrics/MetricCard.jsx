@@ -1,6 +1,6 @@
 import { ArrowUpRight, ArrowDownRight } from 'lucide-react'
 
-export function MetricCard({ label, value, delta, icon: Icon, isPercent = false, platformColor }) {
+export function MetricCard({ label, value, delta, icon: Icon, isPercent = false, platformColor, delay = 0 }) {
   const isPositive = delta >= 0
   const formattedValue = isPercent
     ? `${value.toFixed(1)}%`
@@ -12,14 +12,17 @@ export function MetricCard({ label, value, delta, icon: Icon, isPercent = false,
 
   return (
     <div
-      className="p-5 rounded-xl border relative overflow-hidden transition-all duration-200 hover:scale-[1.01] hover:shadow-md bg-light-card border-light-border dark:bg-dark-card dark:border-dark-border text-light-textPrimary dark:text-dark-textPrimary"
-      style={{ borderBottom: `3px solid ${platformColor}` }}
+      className="shimmer p-5 rounded-xl border relative overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 bg-light-card dark:bg-dark-card/60 dark:backdrop-blur-sm border-light-border dark:border-dark-border animate-fade-in-up"
+      style={{
+        borderLeft: `3px solid ${platformColor}`,
+        animationDelay: `${delay}ms`,
+      }}
     >
       <div className="flex justify-between items-center mb-3">
-        <span className="text-sm font-medium text-light-textSecondary dark:text-dark-textSecondary font-sans">
+        <span className="text-sm font-medium text-light-textSecondary dark:text-dark-textSecondary">
           {label}
         </span>
-        {Icon && <Icon className="w-5 h-5" style={{ color: platformColor }} />}
+        {Icon && <Icon className="w-5 h-5 transition-transform duration-300 hover:scale-110" style={{ color: platformColor }} />}
       </div>
       <div className="text-3xl font-semibold font-mono tracking-tight mb-2">
         {formattedValue}
@@ -39,7 +42,7 @@ export function MetricCard({ label, value, delta, icon: Icon, isPercent = false,
               )}
               {formattedDelta}
             </span>
-            <span className="text-light-textSecondary dark:text-dark-textSecondary font-sans">
+            <span className="text-light-textSecondary dark:text-dark-textSecondary">
               vs last period
             </span>
           </>

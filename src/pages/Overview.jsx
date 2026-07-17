@@ -7,6 +7,12 @@ import { LineChart } from '../components/charts/LineChart'
 import { BarChart } from '../components/charts/BarChart'
 import { PostCard } from '../components/posts/PostCard'
 
+const platforms = [
+  { id: 'twitter', icon: Twitter, color: '#1DA1F2', label: 'Twitter / X Performance', link: '/twitter' },
+  { id: 'instagram', icon: Instagram, color: '#E1306C', label: 'Instagram Performance', link: '/instagram' },
+  { id: 'linkedin', icon: Linkedin, color: '#0077B5', label: 'LinkedIn Performance', link: '/linkedin' },
+]
+
 export function Overview() {
   const twitterData = usePlatformData('twitter')
   const instagramData = usePlatformData('instagram')
@@ -20,172 +26,86 @@ export function Overview() {
     )
   }
 
+  const dataMap = { twitter: twitterData, instagram: instagramData, linkedin: linkedinData }
   const dateLabels = twitterData.series.map((d) => d.date)
 
-  const followerDatasets = [
-    {
-      label: 'Twitter / X',
-      data: twitterData.series.map((d) => d.followers),
-      borderColor: '#1DA1F2',
+  const makeDatasets = (field) =>
+    platforms.map((p) => ({
+      label: p.label.split(' ')[0],
+      data: dataMap[p.id].series.map((d) => d[field]),
+      borderColor: p.color,
       backgroundColor: 'transparent',
       borderWidth: 2,
       tension: 0.4,
       pointRadius: 0,
-      pointHoverRadius: 5
-    },
-    {
-      label: 'Instagram',
-      data: instagramData.series.map((d) => d.followers),
-      borderColor: '#E1306C',
-      backgroundColor: 'transparent',
-      borderWidth: 2,
-      tension: 0.4,
-      pointRadius: 0,
-      pointHoverRadius: 5
-    },
-    {
-      label: 'LinkedIn',
-      data: linkedinData.series.map((d) => d.followers),
-      borderColor: '#0077B5',
-      backgroundColor: 'transparent',
-      borderWidth: 2,
-      tension: 0.4,
-      pointRadius: 0,
-      pointHoverRadius: 5
-    }
+      pointHoverRadius: 5,
+    }))
+
+  const impressionsDatasets = platforms.map((p) => ({
+    label: p.label.split(' ')[0],
+    data: dataMap[p.id].series.map((d) => d.impressions),
+    backgroundColor: p.color,
+    borderRadius: 4,
+  }))
+
+  const charts = [
+    { title: 'Follower Growth Comparison', component: <LineChart labels={dateLabels} datasets={makeDatasets('followers')} />, span: false },
+    { title: 'Engagement Rate Trend', component: <LineChart labels={dateLabels} datasets={makeDatasets('engagementRate')} />, span: false },
+    { title: 'Impressions Comparison by Platform', component: <BarChart labels={dateLabels} datasets={impressionsDatasets} />, span: true },
   ]
 
-  const erDatasets = [
-    {
-      label: 'Twitter / X',
-      data: twitterData.series.map((d) => d.engagementRate),
-      borderColor: '#1DA1F2',
-      backgroundColor: 'transparent',
-      borderWidth: 2,
-      tension: 0.4,
-      pointRadius: 0,
-      pointHoverRadius: 5
-    },
-    {
-      label: 'Instagram',
-      data: instagramData.series.map((d) => d.engagementRate),
-      borderColor: '#E1306C',
-      backgroundColor: 'transparent',
-      borderWidth: 2,
-      tension: 0.4,
-      pointRadius: 0,
-      pointHoverRadius: 5
-    },
-    {
-      label: 'LinkedIn',
-      data: linkedinData.series.map((d) => d.engagementRate),
-      borderColor: '#0077B5',
-      backgroundColor: 'transparent',
-      borderWidth: 2,
-      tension: 0.4,
-      pointRadius: 0,
-      pointHoverRadius: 5
-    }
-  ]
-
-  const impressionsDatasets = [
-    {
-      label: 'Twitter / X',
-      data: twitterData.series.map((d) => d.impressions),
-      backgroundColor: '#1DA1F2',
-      borderRadius: 4
-    },
-    {
-      label: 'Instagram',
-      data: instagramData.series.map((d) => d.impressions),
-      backgroundColor: '#E1306C',
-      borderRadius: 4
-    },
-    {
-      label: 'LinkedIn',
-      data: linkedinData.series.map((d) => d.impressions),
-      backgroundColor: '#0077B5',
-      borderRadius: 4
-    }
-  ]
-
-  const getTopPost = (posts) => {
-    return [...posts].sort((a, b) => b.likes - a.likes)[0]
-  }
-
-  const topPosts = [
-    { platform: 'twitter', post: getTopPost(twitterData.posts), icon: Twitter, link: '/twitter' },
-    { platform: 'instagram', post: getTopPost(instagramData.posts), icon: Instagram, link: '/instagram' },
-    { platform: 'linkedin', post: getTopPost(linkedinData.posts), icon: Linkedin, link: '/linkedin' }
-  ]
+  const topPosts = platforms.map((p) => ({
+    ...p,
+    post: [...dataMap[p.id].posts].sort((a, b) => b.likes - a.likes)[0],
+  }))
 
   return (
     <div className="space-y-10">
-      {/* Twitter Summary Section */}
-      <section className="space-y-3">
-        <div className="flex items-center gap-2">
-          <Twitter className="w-5 h-5 text-brand-twitter" />
-          <h2 className="text-base font-semibold tracking-tight font-sans">Twitter / X Performance</h2>
-        </div>
-        <MetricGrid summary={twitterData.summary} platformColor="#1DA1F2" />
-      </section>
+      {platforms.map((p, i) => {
+        const Icon = p.icon
+        return (
+          <section key={p.id} className="space-y-3 animate-fade-in-up" style={{ animationDelay: `${i * 100}ms` }}>
+            <div className="flex items-center gap-2">
+              <Icon className="w-5 h-5" style={{ color: p.color }} />
+              <h2 className="text-base font-semibold tracking-tight">{p.label}</h2>
+            </div>
+            <MetricGrid summary={dataMap[p.id].summary} platformColor={p.color} />
+          </section>
+        )
+      })}
 
-      {/* Instagram Summary Section */}
-      <section className="space-y-3">
-        <div className="flex items-center gap-2">
-          <Instagram className="w-5 h-5 text-brand-instagram" />
-          <h2 className="text-base font-semibold tracking-tight font-sans">Instagram Performance</h2>
-        </div>
-        <MetricGrid summary={instagramData.summary} platformColor="#E1306C" />
-      </section>
-
-      {/* LinkedIn Summary Section */}
-      <section className="space-y-3">
-        <div className="flex items-center gap-2">
-          <Linkedin className="w-5 h-5 text-brand-linkedin" />
-          <h2 className="text-base font-semibold tracking-tight font-sans">LinkedIn Performance</h2>
-        </div>
-        <MetricGrid summary={linkedinData.summary} platformColor="#0077B5" />
-      </section>
-
-      {/* Cross-Platform Charts */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="p-5 rounded-xl border bg-light-card border-light-border dark:bg-dark-card dark:border-dark-border">
-          <h3 className="text-sm font-semibold tracking-tight mb-4 font-sans text-light-textSecondary dark:text-dark-textSecondary uppercase">
-            Follower Growth comparison
-          </h3>
-          <LineChart labels={dateLabels} datasets={followerDatasets} />
-        </div>
-        <div className="p-5 rounded-xl border bg-light-card border-light-border dark:bg-dark-card dark:border-dark-border">
-          <h3 className="text-sm font-semibold tracking-tight mb-4 font-sans text-light-textSecondary dark:text-dark-textSecondary uppercase">
-            Engagement Rate Trend Comparison
-          </h3>
-          <LineChart labels={dateLabels} datasets={erDatasets} />
-        </div>
-        <div className="p-5 rounded-xl border lg:col-span-2 bg-light-card border-light-border dark:bg-dark-card dark:border-dark-border">
-          <h3 className="text-sm font-semibold tracking-tight mb-4 font-sans text-light-textSecondary dark:text-dark-textSecondary uppercase">
-            Impressions Comparison by Platform
-          </h3>
-          <BarChart labels={dateLabels} datasets={impressionsDatasets} />
-        </div>
+        {charts.map((chart, i) => (
+          <div
+            key={chart.title}
+            className={`p-5 rounded-xl border shimmer transition-all duration-300 hover:shadow-lg bg-light-card dark:bg-dark-card/60 dark:backdrop-blur-sm border-light-border dark:border-dark-border animate-fade-in-up ${
+              chart.span ? 'lg:col-span-2' : ''
+            }`}
+            style={{ animationDelay: `${300 + i * 100}ms` }}
+          >
+            <h3 className="text-sm font-semibold tracking-tight mb-4 text-light-textSecondary dark:text-dark-textSecondary uppercase">
+              {chart.title}
+            </h3>
+            {chart.component}
+          </div>
+        ))}
       </section>
 
-      {/* Top Posts Preview */}
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold tracking-tight font-sans">
-          Top Performing Posts Overview
+        <h2 className="text-lg font-semibold tracking-tight">
+          Top Performing Posts
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {topPosts.map(({ platform, post, icon: PlatformIcon, link }) => (
-            <div key={platform} className="relative flex flex-col group">
-              <PostCard post={post} showBadge={false} />
+          {topPosts.map(({ id, post, link, color }, i) => (
+            <div key={id} className="relative flex flex-col animate-fade-in-up" style={{ animationDelay: `${600 + i * 80}ms` }}>
+              <PostCard post={post} showBadge={false} index={i} />
               <div className="mt-3 flex items-center justify-end">
                 <Link
                   to={link}
-                  className="inline-flex items-center gap-1 text-xs font-semibold hover:opacity-85 transition-opacity duration-150"
-                  style={{ color: platform === 'twitter' ? '#1DA1F2' : platform === 'instagram' ? '#E1306C' : '#0077B5' }}
+                  className="inline-flex items-center gap-1 text-xs font-semibold transition-all duration-200 hover:gap-2"
+                  style={{ color }}
                 >
-                  <span>View all {platform} posts</span>
+                  <span>View all {id} posts</span>
                   <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>
