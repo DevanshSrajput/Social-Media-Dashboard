@@ -1,6 +1,11 @@
 # Social Pulse - Social Media Analytics Dashboard
 
+<p align="center">
+  <img src="./public/readme-assets/dashboard-stats.svg" width="100%" alt="Social Pulse - Analytics Dashboard Stats" />
+</p>
+
 A portfolio-grade social media analytics dashboard that aggregates mock performance metrics across **Twitter / X**, **Instagram**, and **LinkedIn**. The application features cross-platform comparisons, per-platform analytics drill-downs, dynamic time range filtering, interactive charts, post sorting, and a fully persistent dark/light mode.
+
 
 ## 🚀 Tech Stack
 
@@ -13,6 +18,12 @@ A portfolio-grade social media analytics dashboard that aggregates mock performa
 - **Data**: Client-side mock data engines
 
 ---
+
+## 🏗️ Architecture & Flow
+
+<p align="center">
+  <img src="./public/readme-assets/app-architecture.svg" width="100%" alt="Social Pulse - App Flow Architecture" />
+</p>
 
 ## 📁 Directory Structure
 

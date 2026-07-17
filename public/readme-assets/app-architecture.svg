@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="100%" stop-color="#161B22" />
+    </linearGradient>
+    <style>
+      @keyframes flow {
+        to { stroke-dashoffset: -20; }
+      }
+      @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
+      }
+      .flow-line {
+        stroke-dasharray: 10, 10;
+        animation: flow 2s linear infinite;
+      }
+      .node {
+        animation: bounce 3s ease-in-out infinite;
+      }
+      text { font-family: 'Inter', sans-serif; }
+    </style>
+  </defs>
+  
+  <rect width="800" height="200" rx="16" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1.5" />
+  
+  <!-- Node: AppContext -->
+  <g class="node" style="animation-delay: 0s;" transform="translate(60, 60)">
+    <rect width="140" height="80" rx="8" fill="#1C2128" stroke="#6366F1" stroke-width="1.5" />
+    <text x="70" y="35" fill="#E6EDF3" font-size="14" font-weight="700" text-anchor="middle">AppContext</text>
+    <text x="70" y="55" fill="#8B949E" font-size="11" font-weight="500" text-anchor="middle">Theme &amp; TimeRange</text>
+  </g>
+
+  <!-- Connective flow line 1 -->
+  <line x1="200" y1="100" x2="320" y2="100" stroke="#6366F1" stroke-width="2" class="flow-line" />
+
+  <!-- Node: Layout & Hooks -->
+  <g class="node" style="animation-delay: 0.8s;" transform="translate(320, 60)">
+    <rect width="160" height="80" rx="8" fill="#1C2128" stroke="#30363D" stroke-width="1.5" />
+    <text x="80" y="35" fill="#E6EDF3" font-size="14" font-weight="700" text-anchor="middle">RootLayout</text>
+    <text x="80" y="55" fill="#8B949E" font-size="11" font-weight="500" text-anchor="middle">Sidebar &amp; Topbar</text>
+  </g>
+
+  <!-- Connective flow line 2 -->
+  <line x1="480" y1="100" x2="600" y2="100" stroke="#6366F1" stroke-width="2" class="flow-line" />
+
+  <!-- Node: Outlet Pages -->
+  <g class="node" style="animation-delay: 1.6s;" transform="translate(600, 60)">
+    <rect width="140" height="80" rx="8" fill="#1C2128" stroke="#6366F1" stroke-width="1.5" />
+    <text x="70" y="35" fill="#E6EDF3" font-size="14" font-weight="700" text-anchor="middle">Outlet Pages</text>
+    <text x="70" y="55" fill="#8B949E" font-size="11" font-weight="500" text-anchor="middle">Overview &amp; Drilldown</text>
+  </g>
+</svg>

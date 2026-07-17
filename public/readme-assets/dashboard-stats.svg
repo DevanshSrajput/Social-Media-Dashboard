@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="100%" height="100%">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="100%" stop-color="#161B22" />
+    </linearGradient>
+    <linearGradient id="twGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1DA1F2" />
+      <stop offset="100%" stop-color="#005B94" />
+    </linearGradient>
+    <linearGradient id="igGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1306C" />
+      <stop offset="100%" stop-color="#833AB4" />
+    </linearGradient>
+    <linearGradient id="liGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0077B5" />
+      <stop offset="100%" stop-color="#004B75" />
+    </linearGradient>
+    
+    <!-- Animation Styles -->
+    <style>
+      @keyframes pulse {
+        0% { opacity: 0.3; transform: scale(0.98); }
+        50% { opacity: 0.8; transform: scale(1.02); }
+        100% { opacity: 0.3; transform: scale(0.98); }
+      }
+      @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-5px); }
+        100% { transform: translateY(0px); }
+      }
+      @keyframes drawPath {
+        from { stroke-dashoffset: 600; }
+        to { stroke-dashoffset: 0; }
+      }
+      .card-tw { animation: float 4s ease-in-out infinite; }
+      .card-ig { animation: float 4s ease-in-out infinite 1.3s; }
+      .card-li { animation: float 4s ease-in-out infinite 2.6s; }
+      .sparkline {
+        stroke-dasharray: 600;
+        stroke-dashoffset: 600;
+        animation: drawPath 3s ease-out forwards infinite alternate;
+      }
+      .pulse-dot {
+        animation: pulse 2s infinite ease-in-out;
+        transform-origin: center;
+      }
+      text { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', monospace; }
+    </style>
+  </defs>
+  
+  <!-- Main Canvas Background -->
+  <rect width="800" height="300" rx="16" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1.5" />
+  
+  <!-- Outer Glow border effect -->
+  <rect width="796" height="296" x="2" y="2" rx="14" fill="none" stroke="#6366F1" stroke-width="1" opacity="0.15" />
+
+  <!-- Platform Cards Grid -->
+  
+  <!-- Twitter / X Card -->
+  <g class="card-tw" transform="translate(40, 40)">
+    <rect width="220" height="180" rx="12" fill="#1C2128" stroke="#30363D" stroke-width="1" />
+    <rect width="220" height="4" rx="2" fill="url(#twGrad)" />
+    <!-- Header -->
+    <text x="20" y="40" fill="#8B949E" font-size="12" font-weight="600" letter-spacing="1">TWITTER / X</text>
+    <!-- Brand Icon (X logo) -->
+    <path d="M185 28 h3.3l-7.2 8.2 8.5 11.2 h-6.6 l-5.2 -6.8 -5.9 6.8 h-3.3 l7.7 -8.8 -8.2 -10.6 h6.8 l4.7 6.2 z" fill="#1DA1F2" />
+    <!-- Metric value -->
+    <text x="20" y="95" fill="#E6EDF3" font-size="28" font-weight="700" class="mono">12,540</text>
+    <!-- Subtitle delta -->
+    <text x="20" y="130" fill="#3FB950" font-size="12" font-weight="600" class="mono">▲ +4.2%</text>
+    <text x="75" y="130" fill="#8B949E" font-size="12">vs last period</text>
+    <!-- Animating sparkline preview -->
+    <path d="M20 160 Q 75 145, 110 155 T 200 142" fill="none" stroke="#1DA1F2" stroke-width="2" class="sparkline" />
+    <circle cx="200" cy="142" r="3" fill="#1DA1F2" class="pulse-dot" />
+  </g>
+
+  <!-- Instagram Card -->
+  <g class="card-ig" transform="translate(290, 40)">
+    <rect width="220" height="180" rx="12" fill="#1C2128" stroke="#30363D" stroke-width="1" />
+    <rect width="220" height="4" rx="2" fill="url(#igGrad)" />
+    <!-- Header -->
+    <text x="20" y="40" fill="#8B949E" font-size="12" font-weight="600" letter-spacing="1">INSTAGRAM</text>
+    <!-- Brand Icon (Camera shape) -->
+    <rect x="175" y="28" width="16" height="16" rx="4" fill="none" stroke="#E1306C" stroke-width="2" />
+    <circle cx="183" cy="36" r="3" fill="none" stroke="#E1306C" stroke-width="2" />
+    <circle cx="188" cy="31" r="1" fill="#E1306C" />
+    <!-- Metric value -->
+    <text x="20" y="95" fill="#E6EDF3" font-size="28" font-weight="700" class="mono">45,210</text>
+    <!-- Subtitle delta -->
+    <text x="20" y="130" fill="#3FB950" font-size="12" font-weight="600" class="mono">▲ +8.5%</text>
+    <text x="75" y="130" fill="#8B949E" font-size="12">vs last period</text>
+    <!-- Animating sparkline preview -->
+    <path d="M20 160 Q 75 135, 110 150 T 200 135" fill="none" stroke="#E1306C" stroke-width="2" class="sparkline" />
+    <circle cx="200" cy="135" r="3" fill="#E1306C" class="pulse-dot" />
+  </g>
+
+  <!-- LinkedIn Card -->
+  <g class="card-li" transform="translate(540, 40)">
+    <rect width="220" height="180" rx="12" fill="#1C2128" stroke="#30363D" stroke-width="1" />
+    <rect width="220" height="4" rx="2" fill="url(#liGrad)" />
+    <!-- Header -->
+    <text x="20" y="40" fill="#8B949E" font-size="12" font-weight="600" letter-spacing="1">LINKEDIN</text>
+    <!-- Brand Icon -->
+    <rect x="175" y="28" width="16" height="16" rx="3" fill="#0077B5" />
+    <text x="178" y="41" fill="#FFFFFF" font-size="11" font-weight="bold">in</text>
+    <!-- Metric value -->
+    <text x="20" y="95" fill="#E6EDF3" font-size="28" font-weight="700" class="mono">8,430</text>
+    <!-- Subtitle delta -->
+    <text x="20" y="130" fill="#3FB950" font-size="12" font-weight="600" class="mono">▲ +12.1%</text>
+    <text x="82" y="130" fill="#8B949E" font-size="12">vs last period</text>
+    <!-- Animating sparkline preview -->
+    <path d="M20 160 Q 75 150, 110 158 T 200 148" fill="none" stroke="#0077B5" stroke-width="2" class="sparkline" />
+    <circle cx="200" cy="148" r="3" fill="#0077B5" class="pulse-dot" />
+  </g>
+
+  <!-- Title/Status Bar -->
+  <text x="40" y="265" fill="#8B949E" font-size="11" font-weight="500">🟢 LIVE DEMO METRICS · AUTO FILTER SYNCED</text>
+  <text x="760" y="265" fill="#8B949E" font-size="11" font-weight="600" text-anchor="end" letter-spacing="0.5">SOCIALPULSE v1.0</text>
+</svg>
